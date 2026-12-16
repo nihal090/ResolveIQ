@@ -214,3 +214,14 @@ ResolveIQ is being developed as a professional SaaS-based support ticket managem
 ---
 
 ⭐ If you find this project useful, consider giving it a star!
+
+## 📸 Project Screenshots
+
+### Customer Dashboard
+![Customer Dashboard](screenshots/customer-dashboard.png)
+
+### Agent Dashboard
+![Agent Dashboard](screenshots/agent-dashboard.png)
+
+### Ticket Conversation
+![Ticket Conversation](screenshots/ticket-conversation.png)

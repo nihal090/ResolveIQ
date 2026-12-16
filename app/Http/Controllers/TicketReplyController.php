@@ -28,7 +28,7 @@ class TicketReplyController extends Controller
             abort(403);
         }
 
-        // Agent can view only tickets assigned to them
+        // Agent can view only assigned tickets
         if (
             $user->role === 'agent' &&
             $ticket->assigned_to != $user->id
@@ -54,7 +54,7 @@ class TicketReplyController extends Controller
         $ticket = Ticket::findOrFail($id);
         $user = auth()->user();
 
-        // Customer can reply only to own ticket
+        // Customer access check
         if (
             $user->role === 'customer' &&
             $ticket->customer_id != $user->id
@@ -62,7 +62,7 @@ class TicketReplyController extends Controller
             abort(403);
         }
 
-        // Agent can reply only to assigned ticket
+        // Agent access check
         if (
             $user->role === 'agent' &&
             $ticket->assigned_to != $user->id
@@ -85,45 +85,5 @@ class TicketReplyController extends Controller
             'success',
             'Reply sent successfully!'
         );
-        // Download Ticket Attachment
-public function download($id)
-{
-    $attachment = TicketAttachment::with('ticket')
-        ->findOrFail($id);
-
-    $ticket = $attachment->ticket;
-    $user = auth()->user();
-
-    // Customer access check
-    if (
-        $user->role === 'customer' &&
-        $ticket->customer_id != $user->id
-    ) {
-        abort(403, 'Unauthorized Access');
-    }
-
-    // Agent access check
-    if (
-        $user->role === 'agent' &&
-        $ticket->assigned_to != $user->id
-    ) {
-        abort(403, 'Unauthorized Access');
-    }
-
-    // Only admin, customer and agent are allowed
-    if (!in_array($user->role, ['admin', 'customer', 'agent'])) {
-        abort(403);
-    }
-
-    // Check file existence
-    if (!Storage::disk('local')->exists($attachment->file_path)) {
-        abort(404, 'File not found');
-    }
-
-    return Storage::disk('local')->download(
-        $attachment->file_path,
-        $attachment->original_name
-    );
-}
     }
 }
